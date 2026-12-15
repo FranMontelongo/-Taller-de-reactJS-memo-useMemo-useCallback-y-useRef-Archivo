@@ -33,3 +33,17 @@ b) ¿Por qué pueden variar los tiempos del mismo cálculo?
 a) Un cálculo de 0 ms significa que la función se ha ejecutado, pero ha tardado tan poco que el tiempo medido aparece como 0 ms. Si no se ha ejecutado, significa que la función no se ha llamado.
 
 b) Los tiempos pueden variar dependiendo de la carga del ordenador, los procesos que estén ejecutándose, el navegador y las optimizaciones de JavaScript.
+
+**Q4. Escribe los cuatro resultados de Object.is y explica la diferencia entre comparar valores simples y referencias de objetos o funciones.**
+
+Los resultados son: true, false, false y true.
+
+Los valores simples, como las cadenas de texto, se comparan por su valor. En cambio, los arrays y las funciones se comparan por su referencia en memoria. Aunque tengan el mismo contenido o código, pueden ser objetos diferentes.
+
+**Q5. ¿Por qué memo puede funcionar con Summary pero todavía no con ProductList?**
+
+Memo funciona con Summary porque recibe una cadena de texto llamada category, que mantiene la misma referencia mientras no cambie la categoría.
+
+ProductList sigue ejecutándose porque recibe dos propiedades que cambian de referencia en cada render de App: items, que es un array nuevo creado por calculate mediante filter, y onAdd, que es una función nueva declarada dentro de App.
+
+Por eso memo detecta cambios en las propiedades y vuelve a ejecutar ProductList.
