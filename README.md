@@ -57,3 +57,12 @@ En esta práctica hemos utilizado:
 `const result = useMemo(() => calculate(PRODUCTS, category), [category]);`
 
 Así evitamos ejecutar calculate cuando cambia el reloj o la cesta. El cálculo solamente vuelve a ejecutarse cuando cambia la categoría.
+
+
+**Q6. ¿Qué diferencia existe entre useMemo y useCallback?**
+
+useMemo memoriza el resultado de un cálculo y devuelve ese resultado mientras sus dependencias no cambien.
+
+useCallback memoriza una función y conserva su referencia entre renderizados mientras sus dependencias no cambien.
+
+En esta práctica, useMemo evita repetir el cálculo del catálogo y useCallback evita crear una nueva función add en cada renderizado.
