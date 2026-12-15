@@ -1,4 +1,4 @@
-import { useState, useEffect, Profiler, memo, useMemo, useCallback } from 'react';
+import { useState, useEffect, Profiler, memo, useMemo, useCallback, useRef } from 'react';
 import type { ProfilerOnRenderCallback } from 'react';
 import { Global } from '@emotion/react';
 import { globalStyles, Layout, Header, Section, Controls, Stats, Button, Select, Input, ProductRow } from './styles';
@@ -38,17 +38,59 @@ function SearchBox() {
   const [query, setQuery] = useState('');
   const [running, setRunning] = useState(false);
   const [message, setMessage] = useState('');
-  // El identificador se pierde cuando el componente vuelve a renderizarse.
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   function start() {
-    setRunning(true); setMessage('Buscando…');
-    timeoutId = setTimeout(() => { setMessage(`Búsqueda terminada: ${query}`); setRunning(false); }, 5000);
+    setRunning(true);
+    setMessage('Buscando…');
+
+    timeoutRef.current = setTimeout(() => {
+      setMessage(`Búsqueda terminada: ${query}`);
+      setRunning(false);
+      timeoutRef.current = null;
+    }, 5000);
   }
+
   function cancel() {
-    clearTimeout(timeoutId); setRunning(false); setMessage('Cancelada');
+    if (timeoutRef.current !== null) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+
+    setRunning(false);
+    setMessage('Cancelada');
   }
-  function focus() { /* TODO: enfocar el input sin buscarlo en el DOM */ }
-  return <Section><h2>Búsqueda simulada · reto final</h2><Input placeholder="Escribe una consulta" value={query} onChange={e => setQuery(e.target.value)} /><Button onClick={focus}>Enfocar</Button><Button disabled={running} onClick={start}>Buscar (5 s)</Button><Button disabled={!running} onClick={cancel}>Cancelar</Button><p>{message || 'Sin búsqueda'}</p></Section>;
+
+  function focus() {
+    inputRef.current?.focus();
+  }
+
+  return (
+    <Section>
+      <h2>Búsqueda simulada · reto final</h2>
+
+      <Input
+        ref={inputRef}
+        placeholder="Escribe una consulta"
+        value={query}
+        onChange={e => setQuery(e.target.value)}
+      />
+
+      <Button onClick={focus}>Enfocar</Button>
+
+      <Button disabled={running} onClick={start}>
+        Buscar (5 s)
+      </Button>
+
+      <Button disabled={!running} onClick={cancel}>
+        Cancelar
+      </Button>
+
+      <p>{message || 'Sin búsqueda'}</p>
+    </Section>
+  );
 }
 const profile: ProfilerOnRenderCallback = (id, phase, actualDuration) => { console.log(`[Profiler] ${id} | ${phase} | ${actualDuration.toFixed(2)} ms`); };
 export default function App() {
