@@ -25,3 +25,11 @@ Cálculo: se ejecuta la función calculate para filtrar los productos y obtener 
 Render: React vuelve a ejecutar los componentes para comprobar qué debe mostrarse en pantalla.
 Commit: React aplica al DOM los cambios necesarios si detecta que algo ha cambiado.
 En este caso, aunque React vuelva a renderizar Summary, si su contenido sigue siendo el mismo, no tiene por qué modificar el DOM.
+
+
+Q3. a) ¿Qué diferencia hay entre un cálculo de 0 ms y uno no ejecutado?
+b) ¿Por qué pueden variar los tiempos del mismo cálculo?
+
+a) Un cálculo de 0 ms significa que la función se ha ejecutado, pero ha tardado tan poco que el tiempo medido aparece como 0 ms. Si no se ha ejecutado, significa que la función no se ha llamado.
+
+b) Los tiempos pueden variar dependiendo de la carga del ordenador, los procesos que estén ejecutándose, el navegador y las optimizaciones de JavaScript.
