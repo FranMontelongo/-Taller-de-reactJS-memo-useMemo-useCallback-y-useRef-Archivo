@@ -47,3 +47,13 @@ Memo funciona con Summary porque recibe una cadena de texto llamada category, qu
 ProductList sigue ejecutándose porque recibe dos propiedades que cambian de referencia en cada render de App: items, que es un array nuevo creado por calculate mediante filter, y onAdd, que es una función nueva declarada dentro de App.
 
 Por eso memo detecta cambios en las propiedades y vuelve a ejecutar ProductList.
+
+**useMemo: ¿Qué problema resuelve?**
+
+useMemo permite memorizar el resultado de un cálculo y reutilizarlo mientras sus dependencias no cambien.
+
+En esta práctica hemos utilizado:
+
+`const result = useMemo(() => calculate(PRODUCTS, category), [category]);`
+
+Así evitamos ejecutar calculate cuando cambia el reloj o la cesta. El cálculo solamente vuelve a ejecutarse cuando cambia la categoría.
