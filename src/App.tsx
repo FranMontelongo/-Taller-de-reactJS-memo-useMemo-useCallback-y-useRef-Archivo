@@ -39,7 +39,10 @@ function SearchBox() {
   const [running, setRunning] = useState(false);
   const [message, setMessage] = useState('');
 
+  // Referencia al input
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Referencia al temporizador
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function start() {
@@ -92,6 +95,7 @@ function SearchBox() {
     </Section>
   );
 }
+
 const profile: ProfilerOnRenderCallback = (id, phase, actualDuration) => { console.log(`[Profiler] ${id} | ${phase} | ${actualDuration.toFixed(2)} ms`); };
 export default function App() {
   const [seconds, setSeconds] = useState(0);
